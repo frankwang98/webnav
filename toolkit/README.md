@@ -20,7 +20,7 @@
 - Vibe：Chatgpt/Codex，其他（claude、gemini、grok）
 - 分享平台：Github
 
-## 文件管理
+## 文件管理📃
 - iCloud：5G空间，手机的照片，手头常用资料
 - OneDrive：5G空间，存一些个人资料，积累的文件等
 - GoogleDrive：备用，15G免费空间
@@ -30,3 +30,12 @@
 - 国内平台，常用的qq、微信、微博、小红书、抖音、Bilibili
 - 国际平台，常用的whatsapp、facebook、X、Instagram、Tiktok、Telegram、Youtube
 - 地图，国内高德（不过广告越来越多了），国际Google Map，开车可以用Waze
+
+## 电影电视剧🎬
+- 电影：珍珠港、肖申克的救赎
+- 电视剧：亮剑、人民的名义、余罪、春风十里、家有儿女、武林外传、炊事班的故事
+
+## 软件小工具🔧
+- win：geek、pinginfoview、CCompare、treesize
+- mac：mos
+- linux：
