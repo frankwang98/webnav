@@ -502,5 +502,17 @@
     "note": "检测结果仅供参考，不代表 Claude 官方风控结论。",
     "verified_source": "https://ipcheck.ing",
     "editorial_date": "2026-10-22"
+  },
+  {
+    "id": "resource-planet",
+    "name": "资料星球",
+    "url": "https://resources.packscena.com/",
+    "description": "中文学习与创作资源目录。",
+    "category": "学习社区",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "社区推荐（Issue #1）"
   }
 ]
