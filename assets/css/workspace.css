@@ -74,3 +74,82 @@ html[data-side="toolkit"] .v3-backdrop{filter:saturate(.35)}
 @media(min-width:960px){.directory .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1200px){.directory .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.directory .card:hover{transform:none}}
+
+/* Use the real outbound link as the card surface, not a scripted click handler. */
+.directory .card .destination::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  border-radius:15px;
+}
+.directory .card .destination:focus-visible{outline:none}
+.directory .card .destination:focus-visible::after{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.directory .card .save,
+.directory .card .personal-actions button,
+.directory .card details{
+  position:relative;
+  z-index:2;
+}
+
+/* Single set of category buttons: a horizontal rail on phones, a panel on desktop. */
+.directory-content{min-width:0;position:relative}
+.directory-sidebar-title{display:none}
+@media(min-width:960px){
+  .directory-layout{
+    display:grid;
+    grid-template-columns:158px minmax(0,1fr);
+    gap:20px;
+    align-items:start;
+  }
+  .directory-sidebar{
+    min-width:0;
+    padding:11px 8px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:var(--surface);
+  }
+  .directory-sidebar-title{
+    display:block;
+    margin:0 9px 6px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:650;
+  }
+  .directory-sidebar .categories{
+    display:grid;
+    gap:3px;
+    overflow:visible;
+    padding:0;
+  }
+  .directory-sidebar .categories button{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:5px;
+    text-align:left;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    border-color:transparent;
+    border-radius:8px;
+    padding:8px 9px;
+    background:transparent;
+  }
+  .directory-sidebar .categories button:is(:hover,[aria-pressed="true"]){
+    background:var(--soft);
+    color:var(--accent-ink);
+  }
+  .directory-sidebar .categories button[aria-pressed="true"]{
+    box-shadow:inset 3px 0 var(--accent);
+  }
+  .directory-sidebar .categories button span{flex:none;font-variant-numeric:tabular-nums}
+}
+@media(max-width:959px){
+  .directory-sidebar .categories{
+    margin-bottom:5px;
+    padding:4px 4px 10px;
+  }
+}

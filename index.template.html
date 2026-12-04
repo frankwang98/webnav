@@ -11,9 +11,9 @@
 <link rel="icon" href="atlas.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/atlas.css?v=20261001-personal">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261022">
-<script src="assets/js/atlas.js?v=directory2" defer></script>
-<script src="assets/js/v3.js?v=webnav1" defer></script>
-<link rel="stylesheet" href="assets/css/workspace.css?v=directory2">
+<script src="assets/js/atlas.js?v=directory3" defer></script>
+<script src="assets/js/v3.js?v=directory3" defer></script>
+<link rel="stylesheet" href="assets/css/workspace.css?v=directory3">
 <script src="assets/js/workspace.js?v=markdown1" defer></script>
 <noscript><style>#toolkit-view[hidden]{display:block!important}.flip-button{display:none}</style></noscript>
 </head>
@@ -91,14 +91,21 @@
       </form>
     </dialog>
     <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2 id="section-title">网址目录</h2><p>需要时再展开探索，不打扰第一眼体验。</p></div><span class="section-meta" id="result-count" aria-live="polite">{{COUNT}} 个条目</span></div>
-    <label class="directory-search" for="search"><span aria-hidden="true">⌕</span><span class="sr-only">搜索本站网址</span><input id="search" type="search" placeholder="搜索网站、工具或关键词…" autocomplete="off" aria-controls="directory"><kbd>/</kbd></label>
-    <div class="search-suggestions" id="search-results" aria-label="搜索结果" hidden></div>
-    <div id="categories" class="categories" aria-label="网址分类"><button type="button" data-category="全部" aria-pressed="true">全部 <span>{{COUNT}}</span></button>{{CATEGORIES}}</div>
-    <div class="filters" aria-label="浏览方式"><button type="button" data-view="all" aria-pressed="true">全部</button><button type="button" data-view="featured">精选</button><button type="button" data-view="apps">App</button><button type="button" data-view="saved">我的收藏</button><button type="button" data-view="review">待确认 · {{REVIEW}}</button></div>
-    <p class="view-note" id="view-note" hidden>收藏保存在当前浏览器中。</p>
-    <noscript><p>未启用 JavaScript：仍可浏览和打开下面的全部网址。</p></noscript>
-    <div class="grid">{{CARDS}}</div>
-    <p id="empty" hidden>没有匹配的条目。试试别的关键词，或切回“全部”。</p>
+    <div class="directory-layout">
+      <div class="directory-sidebar">
+        <p class="directory-sidebar-title" data-i18n="categorySidebar" aria-hidden="true">分类</p>
+        <nav id="categories" class="categories" aria-label="网址分类"><button type="button" data-category="全部" aria-pressed="true">全部 <span>{{COUNT}}</span></button>{{CATEGORIES}}</nav>
+      </div>
+      <div class="directory-content">
+        <label class="directory-search" for="search"><span aria-hidden="true">⌕</span><span class="sr-only">搜索本站网址</span><input id="search" type="search" placeholder="搜索网站、工具或关键词…" autocomplete="off" aria-controls="directory"><kbd>/</kbd></label>
+        <div class="search-suggestions" id="search-results" aria-label="搜索结果" hidden></div>
+        <div class="filters" aria-label="浏览方式"><button type="button" data-view="all" aria-pressed="true">全部</button><button type="button" data-view="featured">精选</button><button type="button" data-view="apps">App</button><button type="button" data-view="saved">我的收藏</button><button type="button" data-view="review">待确认 · {{REVIEW}}</button></div>
+        <p class="view-note" id="view-note" hidden>收藏保存在当前浏览器中。</p>
+        <noscript><p>未启用 JavaScript：仍可浏览和打开下面的全部网址。</p></noscript>
+        <div class="grid">{{CARDS}}</div>
+        <p id="empty" hidden>没有匹配的条目。试试别的关键词，或切回“全部”。</p>
+      </div>
+    </div>
   </section>
   <footer><span>WebNav · Your internet, one calm place.</span><a href="https://github.com/frankwang98/webnav/issues/new">推荐网址 ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/data/links.json">维护数据 ↗</a></footer>
 </main>

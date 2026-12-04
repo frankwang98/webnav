@@ -225,7 +225,9 @@ function rebuildPersonal(){
   const nav=document.querySelector('#categories');nav.replaceChildren();
   for(const name of ['全部',...categories]){
     const button=document.createElement('button');button.type='button';button.dataset.category=name;
-    button.textContent=name+' '+(name==='全部'?cards.length:cards.filter(card=>card.dataset.category===name).length);nav.append(button);
+    const count=document.createElement('span');
+    count.textContent=String(name==='全部'?cards.length:cards.filter(card=>card.dataset.category===name).length);
+    button.append(name+' ',count);nav.append(button);
   }
   const options=document.querySelector('#category-options');options.replaceChildren();
   for(const name of categories){const option=document.createElement('option');option.value=name;options.append(option);}
