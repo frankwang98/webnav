@@ -504,6 +504,20 @@
     "editorial_date": "2026-10-22"
   },
   {
+    "id": "net-coffee-ip",
+    "name": "Net.Coffee IP 查询",
+    "url": "https://ip.net.coffee/",
+    "description": "查看公网 IP、出口归属地，按网站测试代理分流和网络连通性。",
+    "category": "网络检测",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "",
+    "verified_source": "https://ip.net.coffee/",
+    "editorial_date": "2026-12-04"
+  },
+  {
     "id": "resource-planet",
     "name": "资料星球",
     "url": "https://resources.packscena.com/",

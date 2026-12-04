@@ -12,7 +12,6 @@
 .toolkit-chapter{margin:0 0 48px}.toolkit-chapter>h2{font-size:25px;letter-spacing:-.03em;font-weight:650;border-bottom:1px solid var(--border);padding-bottom:12px;margin:0 0 28px}
 .toolkit-entry{margin:0 0 28px}.toolkit-entry h3{font-size:18px;font-weight:600;margin:0 0 7px;line-height:1.6}.toolkit-entry h3 a{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:5px}.toolkit-entry h3 a:hover{text-decoration-color:currentColor}.toolkit-entry p{margin:8px 0;color:var(--text)}.toolkit-entry .toolkit-meta{font-size:12px;color:var(--muted)}
 html[data-side="toolkit"] .v3-backdrop{filter:saturate(.35)}
-@media(min-width:1000px){.directory .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.site-header{padding:0 16px}.brand{font-size:16px}.site-header nav{gap:6px}.flip-button{font-size:10px;padding:8px 10px;gap:4px}.page,.toolkit-page{width:calc(100% - 32px)}.hero{padding:44px 0 30px}.hero h1{font-size:23px}.v3-discover{margin-bottom:40px}.toolkit-heading{padding:42px 0 28px}.toolkit-heading h1{font-size:31px}.toolkit-heading p{font-size:12px}.toolkit-seal{display:none}.toolkit-document{font-size:14px}.toolkit-chapter>h2{font-size:22px}.toolkit-page footer{flex-wrap:wrap;gap:16px}}
 @media(max-width:380px){.brand img{display:none}.site-header nav{gap:4px}.v3-tool,.theme-toggle{min-width:30px;width:30px;height:30px}.flip-button{padding:7px}}
 @media(prefers-reduced-motion:reduce){.flip-button span,.directory .card{transition:none}}
@@ -25,3 +24,53 @@ html[data-side="toolkit"] .v3-backdrop{filter:saturate(.35)}
 /* README typography: content is authored entirely in toolkit/README.md. */
 .toolkit-document{padding-top:54px}.toolkit-document h1{font-size:36px;line-height:1.4;letter-spacing:-.04em;margin:0 0 24px}.toolkit-document h2{font-size:25px;margin:44px 0 24px;padding-bottom:12px;border-bottom:1px solid var(--border)}.toolkit-document h3{font-size:19px;margin:28px 0 10px}.toolkit-document p{margin:12px 0}.toolkit-document a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}.toolkit-document ul,.toolkit-document ol{padding-left:26px}.toolkit-document li{margin:7px 0}.toolkit-document blockquote{margin:20px 0;padding:2px 20px;border-left:3px solid var(--accent);color:var(--muted)}.toolkit-document pre{padding:18px;background:var(--soft);border-radius:10px;overflow-x:auto}.toolkit-document code{font-size:.9em;background:var(--soft);padding:2px 5px;border-radius:4px}.toolkit-document pre code{padding:0}.toolkit-document table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.toolkit-document th,.toolkit-document td{border:1px solid var(--border);padding:9px 13px;text-align:left}.toolkit-document img{max-width:100%;height:auto}.toolkit-document hr{border:0;border-top:1px solid var(--border);margin:30px 0}
 @media(max-width:700px){.toolkit-document{padding-top:32px}.toolkit-document h1{font-size:29px}.toolkit-document h2{font-size:23px}}
+
+/* Directory cards: compact grid, with room for long titles and notes. */
+.directory .grid{
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+}
+.directory .card{
+  min-height:0;
+  gap:7px;
+  padding:12px;
+  border-radius:15px;
+  backdrop-filter:none;
+}
+.directory .card-top{min-height:36px;gap:6px}
+.directory .card-top .quick-icon,
+.directory .card-top .monogram{width:32px;height:32px;border-radius:9px;flex:none}
+.directory .card-top .quick-icon img{width:20px;height:20px}
+.directory .card .save{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  padding:0;
+  flex:none;
+  border-radius:9px;
+}
+.directory .card .save:hover,
+.directory .card .save[aria-pressed="true"]{background:var(--soft);color:var(--accent-ink)}
+.directory .card .destination{display:block;border-radius:4px}
+.directory .card .destination:hover{color:var(--accent-ink)}
+.directory .card h3{
+  margin:0;
+  font-size:14px;
+  line-height:1.35;
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  font-weight:680;
+}
+.directory .card h3 .card-arrow{display:inline;color:var(--accent-ink);font-size:.85em}
+.directory .card>p:not(.note){line-height:1.5;overflow-wrap:anywhere}
+.directory .card .note{margin:0;line-height:1.45;overflow-wrap:anywhere}
+.directory .card details{margin:0}
+.directory .card-bottom{margin-top:auto;padding-top:6px;line-height:1.35}
+.directory .card .personal-actions{margin-top:0}
+@media(min-width:360px){.directory .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:720px){.directory .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(min-width:960px){.directory .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1200px){.directory .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.directory .card:hover{transform:none}}

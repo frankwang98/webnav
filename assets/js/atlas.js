@@ -212,7 +212,9 @@ function rebuildPersonal(){
     const save=document.createElement('button');save.className='save';save.type='button';save.setAttribute('aria-label','收藏 '+item.name);
     top.append(iconFor(item.url,item.name),save);
     const link=document.createElement('a');link.className='destination';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
-    const title=document.createElement('h3');title.textContent=item.name;link.append(title);
+    const title=document.createElement('h3');title.textContent=item.name+' ';
+    const arrow=document.createElement('span');arrow.className='card-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+    title.append(arrow);link.append(title);
     const description=document.createElement('p');description.textContent=item.description;
     const bottom=document.createElement('div');bottom.className='card-bottom';bottom.textContent=item.category+' · 我的网址';
     const actions=document.createElement('div');actions.className='personal-actions';
