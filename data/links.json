@@ -528,5 +528,57 @@
     "featured": false,
     "status": "unchecked",
     "note": "社区推荐（Issue #1）"
+  },
+  {
+    "id": "plan-price",
+    "name": "Plan Price",
+    "url": "https://plan-price.com/en/",
+    "description": "查询全球订阅服务的地区价格。",
+    "category": "数字生活",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "",
+    "editorial_date": "2026-12-10"
+  },
+  {
+    "id": "region-pricing",
+    "name": "Region Pricing",
+    "url": "https://regionpricing.com/",
+    "description": "比较数字产品在不同地区的价格。",
+    "category": "数字生活",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "",
+    "editorial_date": "2026-12-10"
+  },
+  {
+    "id": "app-store-price",
+    "name": "App Store Price",
+    "url": "https://appstoreprice.org/zh/apps",
+    "description": "查询 App Store 应用及订阅的地区价格。",
+    "category": "数字生活",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "",
+    "editorial_date": "2026-12-10"
+  },
+  {
+    "id": "seagm",
+    "name": "SEAGM",
+    "url": "https://www.seagm.com/",
+    "description": "购买数字礼品卡及充值服务。",
+    "category": "数字生活",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "",
+    "editorial_date": "2026-12-10"
   }
 ]
