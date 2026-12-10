@@ -101,19 +101,6 @@
     "editorial_date": "2026-09-30"
   },
   {
-    "id": "my-education-hub",
-    "name": "Education Hub",
-    "url": "https://frankwang98.asia/education_hub/",
-    "description": "基础知识、通识教育与互动练习。",
-    "category": "我的项目",
-    "kind": "网站",
-    "source": "personal",
-    "featured": false,
-    "status": "reachable",
-    "note": "",
-    "editorial_date": "2026-09-30"
-  },
-  {
     "id": "my-ros2drive-cloud",
     "name": "ROS2Drive Cloud",
     "url": "https://frankwang98.asia/ROS2Drive-Cloud/",
