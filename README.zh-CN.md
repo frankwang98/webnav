@@ -12,6 +12,12 @@
 - 明暗主题与自定义背景
 - 响应式布局
 
+## 浏览器扩展
+
+[下载 ZIP](../../releases/latest/download/webnav-extension.zip) · [版本发布](../../releases)
+
+解压后打开 `chrome://extensions/`（或 `edge://extensions/`），开启开发者模式，选择「加载已解压的扩展程序」并选中解压目录，即可替换新标签页。网页版与扩展的本地数据独立。
+
 ## 反馈与贡献
 
 欢迎推荐优质网站、反馈问题或参与项目改进。

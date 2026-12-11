@@ -12,6 +12,12 @@ A clean, practical, lightweight web directory for discovering, organizing, and a
 - Light and dark themes with custom backgrounds
 - Responsive layout
 
+## Browser Extension
+
+[Download ZIP](../../releases/latest/download/webnav-extension.zip) · [Releases](../../releases)
+
+Unzip, open `chrome://extensions/` (or `edge://extensions/`), enable Developer mode, and select **Load unpacked**. Choose the extracted folder to replace your new tab page. Website and extension storage are separate.
+
 ## Feedback & Contributing
 
 Suggestions, issue reports, and contributions are welcome.

@@ -55,10 +55,18 @@ function iconFor(url,name){
   image.addEventListener('error',()=>{image.hidden=true;fallback.style.display='grid';});
   icon.append(image,fallback);return icon;
 }
+function bindDefaultIcons(){
+  quickGrid.querySelectorAll('img').forEach(image=>{
+    const fallback=()=>{image.hidden=true;image.nextElementSibling.style.display='grid';};
+    image.addEventListener('error',fallback);
+    if(image.complete&&!image.naturalWidth)fallback();
+  });
+}
 function renderQuick(){
   const favorites=cards.filter(card=>saved.has(card.dataset.id)).slice(0,8);
   if(!favorites.length){
     quickGrid.replaceChildren(...defaultQuick.map(link=>link.cloneNode(true)));
+    bindDefaultIcons();
     document.querySelector('#quick-note').textContent='收藏常用网址后，这里会显示你的入口。';
     return;
   }

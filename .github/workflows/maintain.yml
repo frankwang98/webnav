@@ -26,6 +26,11 @@ jobs:
       - run: node --check assets/js/v3.js
       - run: node --check assets/js/workspace.js
       - run: python scripts/package_site.py
+      - run: python scripts/package_extension.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webnav-extension
+          path: webnav-extension.zip
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -43,3 +48,23 @@ jobs:
       - name: Deploy generated site
         id: deployment
         uses: actions/deploy-pages@v4
+  release-extension:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: webnav-extension
+      - name: Publish extension version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("extension/manifest.json"))["version"])')
+          tag="v$version"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" webnav-extension.zip --target "$GITHUB_SHA" --title "WebNav $version" --generate-notes
+          fi
