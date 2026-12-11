@@ -1,36 +1,38 @@
 # WebNav
 
-一个简洁、实用的轻量级网址导航，帮助用户发现、整理和快速访问优质互联网资源。
+**English** | [简体中文](README.zh-CN.md)
 
-## 功能特性
+A clean, practical, lightweight web directory for discovering, organizing, and accessing useful online resources.
 
-- 网址搜索与分类导航
-- 本地收藏与自定义网址
-- 随机探索优质网站
-- 明暗主题与自定义背景
-- 响应式布局
+## Features
 
-## 反馈与贡献
+- Website search and categorized navigation
+- Local bookmarks and custom links
+- Random website discovery
+- Light and dark themes with custom backgrounds
+- Responsive layout
 
-欢迎推荐优质网站、反馈问题或参与项目改进。
+## Feedback & Contributing
 
-- [推荐网址 / 问题反馈](../../issues/new/choose)
-- [提交 Pull Request](../../pulls)
-- [贡献指南](CONTRIBUTING.md)
+Suggestions, issue reports, and contributions are welcome.
 
-## 技术栈
+- [Suggest a website / Report an issue](../../issues/new/choose)
+- [Submit a pull request](../../pulls)
+- [Contributing guide](CONTRIBUTING.md)
 
-HTML、CSS、JavaScript、Python、GitHub Pages。
+## Tech Stack
 
-## 项目历史
+HTML, CSS, JavaScript, Python, GitHub Pages.
 
-项目最初基于 Hexo 导航主题进行二次开发，后逐步重构为独立的轻量级静态网址导航站。
+## Project History
 
-## 参考项目
+Originally based on a Hexo navigation theme, WebNav has evolved into a standalone, lightweight static web directory.
 
-- [hexo-theme-webstack](https://github.com/HCLonely/hexo-theme-webstack)：早期导航主题。
-- [yu-tools](https://github.com/pseudoyu/yu-tools)：数字工具记录库的设计灵感。
+## Acknowledgements
 
-## 开源协议
+- [hexo-theme-webstack](https://github.com/HCLonely/hexo-theme-webstack): the original navigation theme.
+- [yu-tools](https://github.com/pseudoyu/yu-tools): inspiration for the digital toolkit.
+
+## License
 
 [MIT License](LICENSE)
