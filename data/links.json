@@ -83,7 +83,7 @@
     "source": "personal",
     "featured": false,
     "status": "unchecked",
-    "note": "",
+    "note": "已归档 · 保留浏览",
     "verified_source": "https://github.com/frankwang98/LifeSimulator/blob/main/README.md",
     "editorial_date": "2026-11-06"
   },
@@ -102,16 +102,16 @@
   },
   {
     "id": "my-ros2drive-cloud",
-    "name": "ROS2Drive Cloud",
-    "url": "https://frankwang98.asia/ROS2Drive-Cloud/",
-    "description": "车辆任务控制台与只读车队监控。",
+    "name": "RoboFleet",
+    "url": "https://frankwang98.github.io/RoboFleet/",
+    "description": "已归档 · 机器人车队监控与任务下发参考项目。",
     "category": "我的项目",
     "kind": "网站",
     "source": "personal",
     "featured": false,
-    "status": "reachable",
-    "note": "",
-    "editorial_date": "2026-09-30"
+    "status": "unchecked",
+    "note": "已归档 · 保留浏览",
+    "editorial_date": "2026-12-12"
   },
   {
     "id": "my-petshop-demo",
