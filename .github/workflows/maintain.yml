@@ -67,4 +67,6 @@ jobs:
           tag="v$version"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" webnav-extension.zip --target "$GITHUB_SHA" --title "WebNav $version" --generate-notes
+          else
+            gh release upload "$tag" webnav-extension.zip --clobber
           fi
