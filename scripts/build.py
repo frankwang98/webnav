@@ -16,10 +16,10 @@ categories=list(dict.fromkeys(x['category'] for x in links))
 nav=''.join(f'<button type="button" data-category="{e(c)}">{e(c)} <span>{sum(x["category"]==c for x in links)}</span></button>' for c in categories)
 # Stable launcher defaults use real site favicons; saved directory links replace them in the browser.
 quick_defaults=[
- ('GitHub','https://github.com/'),('Google','https://www.google.com/'),
- ('YouTube','https://www.youtube.com/'),('ChatGPT','https://chatgpt.com/'),
- ('X','https://x.com/'),('Obsidian','https://obsidian.md/'),
- ('DeepL','https://www.deepl.com/translator'),('Wikipedia','https://www.wikipedia.org/')
+ ('Google','https://www.google.com/'),('ChatGPT','https://chatgpt.com/'),
+ ('Claude','https://claude.ai/'),('Gemini','https://gemini.google.com/'),
+ ('GitHub','https://github.com/'),('YouTube','https://www.youtube.com/'),
+ ('X','https://x.com/'),('DeepSeek','https://chat.deepseek.com/')
 ]
 def favicon(url): return 'https://www.google.com/s2/favicons?domain_url='+urllib.parse.quote(url,safe='')+'&sz=128'
 quicks='\n'.join(f'<a class="quick-link" href="{e(url)}" target="_blank" rel="noopener noreferrer" title="{e(name)}"><span class="quick-icon"><img src="{e(favicon(url))}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span class="icon-fallback">{e(name[0].upper())}</span></span><span class="quick-name">{e(name)}</span></a>' for name,url in quick_defaults)
