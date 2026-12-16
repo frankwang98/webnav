@@ -905,5 +905,19 @@
     "status": "unchecked",
     "note": "",
     "editorial_date": "2026-12-10"
+  },
+  {
+    "id": "learnenglish-kids",
+    "name": "LearnEnglish Kids",
+    "url": "https://learnenglishkids.britishcouncil.org/",
+    "description": "英国文化教育协会推出的少儿英语学习平台，通过故事、歌曲、动画和互动游戏帮助儿童学习英语。",
+    "category": "学习社区",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "适合儿童英语启蒙与家庭辅助学习；提供故事、歌曲、游戏及家长资源。",
+    "verified_source": "https://learnenglishkids.britishcouncil.org/",
+    "editorial_date": "2026-12-16"
   }
 ]
