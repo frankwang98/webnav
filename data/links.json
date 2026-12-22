@@ -703,6 +703,18 @@
     "category": "常用工具"
   },
   {
+    "id": "ai987-pdf",
+    "name": "AI987 叠页",
+    "url": "https://ai987.my/pdf/",
+    "description": "多图按页排序，合成一份指定大小以内的 PDF。",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "",
+    "category": "常用工具"
+  },
+  {
     "id": "convertio",
     "name": "Convertio",
     "url": "https://convertio.co/",
