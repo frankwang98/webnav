@@ -931,5 +931,18 @@
     "note": "适合儿童英语启蒙与家庭辅助学习；提供故事、歌曲、游戏及家长资源。",
     "verified_source": "https://learnenglishkids.britishcouncil.org/",
     "editorial_date": "2026-12-16"
+  },
+  {
+    "id": "neal-fun",
+    "name": "Neal.fun",
+    "url": "https://neal.fun/",
+    "description": "充满创意的网页小游戏与趣味互动实验",
+    "category": "在线游戏",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "",
+    "editorial_date": "2026-12-23"
   }
 ]
