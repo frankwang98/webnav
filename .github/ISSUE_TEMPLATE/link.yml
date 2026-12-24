@@ -25,7 +25,7 @@ body:
     id: discovery-source
     attributes:
       label: "你是从哪里发现 WebNav 的？"
-      description: "选填，选择最符合的一项。不用填写个人信息。"
+      description: "必选，选择最符合的一项。不记得请选择其他 / 不记得，无需填写个人信息。"
       options:
         - "GitHub 搜索或推荐"
         - "搜索引擎（Google、百度等）"
@@ -34,4 +34,4 @@ body:
         - "朋友或同事分享"
         - "其他 / 不记得"
     validations:
-      required: false
+      required: true
