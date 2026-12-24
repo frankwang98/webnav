@@ -944,5 +944,19 @@
     "status": "unchecked",
     "note": "",
     "editorial_date": "2026-12-23"
+  },
+  {
+    "id": "bopbop",
+    "name": "Bopbop",
+    "url": "https://www.bopbop.toys/",
+    "description": "戳气球、戳泡泡、清洁等趣味网页解压小游戏。",
+    "category": "在线游戏",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "部分玩法需要浏览器支持 3D 图形。",
+    "verified_source": "https://www.bopbop.toys/",
+    "editorial_date": "2026-12-24"
   }
 ]
