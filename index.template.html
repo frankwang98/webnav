@@ -11,13 +11,14 @@
 <link rel="icon" href="atlas.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/atlas.css?v=20261001-personal">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261226">
-<script src="assets/js/atlas.js?v=nav5" defer></script>
-<script src="assets/js/v3.js?v=nav4" defer></script>
-<link rel="stylesheet" href="assets/css/workspace.css?v=nav4">
-<script src="assets/js/workspace.js?v=markdown1" defer></script>
+<script src="assets/js/atlas.js?v=en2" defer></script>
+<script src="assets/js/v3.js?v=en2" defer></script>
+<link rel="stylesheet" href="assets/css/workspace.css?v=en2">
+<script src="assets/js/workspace.js?v=en2" defer></script>
 <noscript><style>#toolkit-view[hidden]{display:block!important}.flip-button{display:none}</style></noscript>
 </head>
 <body>
+<script type="application/json" id="en-data">{{EN_JSON}}</script>
 <a class="skip" href="#directory">跳到网址目录</a>
 <header class="site-header">
   <a class="brand" href="./"><img src="atlas.svg" alt="" width="30" height="30"><span>WebNav</span></a>
@@ -49,11 +50,11 @@
     <p class="search-hint">输入 github.com 直接打开 · 输入关键词使用 Google 搜索</p>
   </section>
   <section class="section v3-shortcuts" aria-labelledby="quick-title">
-    <div class="section-heading"><div><span class="eyebrow">YOUR SPACE</span><h2 id="quick-title">快速入口</h2><p id="quick-note">常用网站，一步直达。</p></div><span class="section-meta">收藏后自动置顶</span></div>
+    <div class="section-heading"><div><span class="eyebrow">个人空间</span><h2 id="quick-title">快速入口</h2><p id="quick-note">常用网站，一步直达。</p></div><span class="section-meta">收藏后自动置顶</span></div>
     <div class="quick-grid" id="quick-grid">{{QUICKS}}</div>
   </section>
   <section class="section v3-discover" aria-labelledby="project-title">
-    <div class="section-heading"><div><span class="eyebrow">DISCOVER & CREATE</span><h2 id="project-title">发现与创造</h2></div></div>
+    <div class="section-heading"><div><span class="eyebrow">探索与创作</span><h2 id="project-title">发现与创造</h2></div></div>
     <div class="discovery-grid">
     <div class="discovery-item">
     <div class="discovery-heading"><span class="discovery-label">我的项目</span><a class="explore-next" href="https://frankwang98.asia/VidNav/" target="_blank" rel="noopener noreferrer" data-i18n="vidnav">VidNav 视频库 ↗</a></div>
@@ -93,7 +94,7 @@
         <div><button id="cancel-link" type="button">取消</button><button type="submit">保存到本地</button></div>
       </form>
     </dialog>
-    <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2 id="section-title">网址目录</h2><p>需要时再展开探索，不打扰第一眼体验。</p></div><span class="section-meta" id="result-count" aria-live="polite">{{COUNT}} 个条目</span></div>
+    <div class="section-heading"><div><span class="eyebrow">浏览目录</span><h2 id="section-title">网址目录</h2><p>需要时再展开探索，不打扰第一眼体验。</p></div><span class="section-meta" id="result-count" aria-live="polite">{{COUNT}} 个条目</span></div>
     <div class="directory-layout">
       <div class="directory-sidebar">
         <p class="directory-sidebar-title" data-i18n="categorySidebar" aria-hidden="true">分类</p>
@@ -110,14 +111,17 @@
       </div>
     </div>
   </section>
-  <footer><span>WebNav · Your internet, one calm place.</span><a href="https://github.com/frankwang98/webnav/issues/new?template=link.yml">推荐网址 ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/data/links.json">维护数据 ↗</a><a href="https://github.com/frankwang98/webnav/releases/latest/download/webnav-extension.zip">浏览器扩展 ↓</a></footer>
+  <footer><span>WebNav · 让常用网站触手可及。</span><a href="https://github.com/frankwang98/webnav/issues/new?template=link.yml">推荐网址 ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/data/links.json">维护数据 ↗</a><a href="https://github.com/frankwang98/webnav/releases/latest/download/webnav-extension.zip">浏览器扩展 ↓</a></footer>
 </main>
 </div>
 <section id="toolkit-view" class="toolkit-page" aria-label="我的数字工具记录库" hidden>
   <article class="toolkit-document" aria-label="个人数字工具使用记录">
     {{TOOLKIT_RECORDS}}
   </article>
-  <footer><span>WebNav · Personal field notes.</span><a href="https://github.com/pseudoyu/yu-tools" target="_blank" rel="noopener noreferrer">灵感来自 pseudoyu/yu-tools ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/toolkit/README.md">维护工具记录 ↗</a></footer>
+  <article class="toolkit-document" hidden lang="en" aria-label="Personal toolkit notes">
+    {{TOOLKIT_EN}}
+  </article>
+  <footer><span>WebNav · 我的工具笔记。</span><a href="https://github.com/pseudoyu/yu-tools" target="_blank" rel="noopener noreferrer">灵感来自 pseudoyu/yu-tools ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/toolkit/README.md">维护工具记录 ↗</a></footer>
 </section>
 <div style="max-width:1280px;margin:0 auto;padding:0 24px 24px;display:flex;justify-content:flex-end"><button class="flip-button" id="open-toolkit" type="button" aria-controls="toolkit-view" aria-expanded="false" style="border:0;background:transparent;color:var(--muted);font-size:12px;padding:4px 0"><span aria-hidden="true" style="font-size:12px">↻</span> 数字工具库</button></div>
 <p id="view-announcement" class="sr-only" role="status"></p>

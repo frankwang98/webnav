@@ -22,6 +22,48 @@ board.addEventListener('click',()=>{
  board.setAttribute('aria-pressed',board.getAttribute('aria-pressed')!=='true');
  updateBoard();
 });
+// Keep the original nodes and their listeners when switching language.
+const bindings=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for(let node=walker.nextNode();node;node=walker.nextNode()){
+ const key=node.data.trim();
+ if(!Object.hasOwn(english,key)||node.parentElement.closest('script,[data-local],#categories,.toolkit-document,#quick-grid'))continue;
+ const original=node.data;
+ bindings.push(()=>{node.data=original.replace(key,()=>translate(key))});
+}
+for(const el of document.querySelectorAll('[aria-label],[title]')){
+ if(el.closest('[data-local]'))continue;
+ for(const attr of ['aria-label','title']){
+  const key=el.getAttribute(attr);
+  if(key&&Object.hasOwn(english,key))bindings.push(()=>el.setAttribute(attr,translate(key)));
+ }
+}
+for(const card of baseCards){
+ const label=labelFor(card);
+ const category=card.dataset.category;
+ const description=card.querySelector('p').textContent;
+ card.dataset.search+=' '+[label,category,description].map(x=>english[x]||x).join(' ').toLowerCase();
+ bindings.push(()=>{
+  const name=translate(label);
+  card.querySelector('.destination').title=name;
+  card.querySelector('.save').setAttribute('aria-label',(isEnglish()?'Save ':'收藏 ')+name);
+  card.querySelector('.icon-fallback').textContent=name[0].toUpperCase();
+  card.querySelector('.card-bottom span').textContent=translate(category)+' · '+translate(card.dataset.kind);
+ });
+}
+function localizeDirectory(){
+ for(const update of bindings)update();
+ document.querySelectorAll('.toolkit-document').forEach(el=>el.hidden=(el.lang==='en')!==isEnglish());
+ document.querySelector('#language-toggle').title=isEnglish()?'Switch to Chinese':'切换为英文';
+ document.querySelector('#language-toggle').setAttribute('aria-label',document.querySelector('#language-toggle').title);
+ document.querySelector('#v3-settings button[type=submit]').setAttribute('aria-label',isEnglish()?'Close':'关闭');
+ document.querySelector('meta[name=description]').content=isEnglish()?'Search the web, save favorite websites and discover new tools.':'搜索、常用入口与个人项目，在一个轻盈的起点快速打开。';
+ document.querySelector('#local-message').hidden=true;
+ document.querySelector('#v3-bg-message').textContent='';
+ rebuildPersonal();
+ if(!suggestions.hidden)renderSuggestions();
+ document.dispatchEvent(new Event('webnav-language'));
+}
 function applyLanguage(){
  updateBoard();
  root.lang=language==='zh'?'zh-CN':'en';
@@ -36,6 +78,7 @@ function applyLanguage(){
  const labels={all:t.all,featured:t.featured,apps:t.apps,saved:t.saved,review:t.review};
  document.querySelectorAll('[data-view]').forEach(btn=>{const key=btn.dataset.view;if(labels[key])btn.textContent=labels[key]+(key==='review'?' · '+document.querySelectorAll('.card[data-status="review"]').length:'')});
  const now=new Date();document.querySelector('#today-label').textContent=new Intl.DateTimeFormat(language==='zh'?'zh-CN':'en-US',{month:'long',day:'numeric',weekday:'long'}).format(now);
+ localizeDirectory();
  document.title=language==='zh'?'WebNav · Web 导航':'WebNav · Your internet launcher';
 }
 document.querySelector('#language-toggle').addEventListener('click',()=>{language=language==='zh'?'en':'zh';try{localStorage.setItem(langKey,language)}catch{}applyLanguage()});

@@ -27,11 +27,19 @@ discovery=json.loads((p/'data/discovery.json').read_text())
 assert all(x['url'].startswith('https://') for x in discovery)
 assert not {x['url'] for x in discovery}&{x['url'] for x in links}
 discovery_json=json.dumps(discovery,ensure_ascii=False).replace('<','\\u003c')
+english=json.loads((p/'data/en.json').read_text())
+for item in links+discovery:
+ for key in ('name','description','note','category'):
+  value=item.get(key,'')
+  if any('一'<=char<='龥' for char in value) and value not in english:
+   raise ValueError(f'Missing English translation in data/en.json: {value}')
 template=(p/'index.template.html').read_text();template=template.replace('{{DISCOVERY}}',discovery_json).replace('{{CARDS}}','\n'.join(cards)).replace('{{QUICKS}}',quicks).replace('{{CATEGORIES}}',nav).replace('{{COUNT}}',str(len(links))).replace('{{REVIEW}}',str(sum(x['status']=='review' for x in links)))
 # Render the same Markdown that GitHub displays; no client-side fetch is needed.
 toolkit_markdown=(p/'toolkit/README.md').read_text()
 toolkit_html=markdown.markdown(toolkit_markdown,extensions=['extra','sane_lists'],output_format='html5')
-template=template.replace('{{TOOLKIT_RECORDS}}',toolkit_html)
+english_html=markdown.markdown((p/'toolkit/README.en.md').read_text(),extensions=['extra','sane_lists'],output_format='html5')
+template=template.replace('{{TOOLKIT_RECORDS}}',toolkit_html).replace('{{TOOLKIT_EN}}',english_html)
+template=template.replace('{{EN_JSON}}',json.dumps(english,ensure_ascii=False).replace('<',r'\u003c'))
 assert not any(token in template for token in ['{{CARDS}}', '{{QUICKS}}', '{{CATEGORIES}}', '{{DISCOVERY}}', '{{TOOLKIT_RECORDS}}']), 'Unresolved template placeholder'
 (p/'index.html').write_text(template)
 (p/'data/catalog.json').write_text(json.dumps(links,ensure_ascii=False,indent=2)+'\n')
