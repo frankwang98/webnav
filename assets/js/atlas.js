@@ -185,7 +185,13 @@ launcher.addEventListener('submit',event=>{
     return;
   }
   if(searchMode==='video'){
-    window.open('https://frankwang98.asia/VidNav/#'+new URLSearchParams({q:value.slice(0,120)}),'_blank','noopener,noreferrer');
+    const link=document.createElement('a');
+    link.href='https://frankwang98.asia/VidNav/#'+new URLSearchParams({q:value.slice(0,120)});
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    document.body.append(link);
+    link.click();
+    link.remove();
     return;
   }
   if(searchMode==='github'){
