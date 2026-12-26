@@ -11,18 +11,18 @@ labels={'reachable':'HTTP 可达','review':'待确认','internal':'仅内网','u
 cards=[]
 for x in links:
  badge=labels[x['status']];note=x.get('note','');detail=x['health'].get('detail','')
- cards.append(f'''<article class="card" data-id="{e(x['id'])}" data-category="{e(x['category'])}" data-kind="{e(x['kind'])}" data-status="{e(x['status'])}" data-featured="{str(x['featured']).lower()}" data-search="{e((x['name']+' '+x['description']+' '+x['category']+' '+x['url']).lower())}"><div class="card-top"><span class="monogram">{e(x['name'][0].upper())}</span><span class="badge {e(x['status'])}" title="{e(detail)}">{badge}</span><button class="save" type="button" aria-label="收藏 {e(x['name'])}" aria-pressed="false">☆</button></div><a class="destination" title="{e(x['name'])}" href="{e(x['url'])}" target="_blank" rel="noopener noreferrer"><h3>{e(x['name'])} <span>↗</span></h3></a><p>{e(x['description'])}</p><div class="card-bottom"><span>{e(x['category'])} · {e(x['kind'])}</span><span>{'原有条目' if x['source']=='legacy' else '个人项目' if x['source']=='personal' else '本次精选'}</span></div>{f'<p class="note">{e(note)}</p>' if note else ''}{f'<details><summary>检查说明</summary><p>{e(detail)}</p><small>{e(x["health"].get("checked_at",""))}</small></details>' if x['status']=='review' else ''}</article>''')
+ cards.append(f'''<article class="card" data-id="{e(x['id'])}" data-category="{e(x['category'])}" data-kind="{e(x['kind'])}" data-status="{e(x['status'])}" data-featured="{str(x['featured']).lower()}" data-search="{e((x['name']+' '+x['description']+' '+x['category']+' '+x['url']).lower())}"><div class="card-top"><span class="monogram">{e(x['name'][0].upper())}</span><span class="badge {e(x['status'])}" title="{e(detail)}">{badge}</span><button class="save" type="button" aria-label="收藏 {e(x['name'])}" aria-pressed="false">☆</button></div><a class="destination" title="{e(x['name'])}" href="{e(x['url'])}" target="_blank" rel="noopener noreferrer"><h3>{e(x['name'])} <span class="card-arrow" aria-hidden="true">↗</span></h3></a><p>{e(x['description'])}</p>{f'<p class="note">{e(note)}</p>' if note else ''}{f'<details><summary>检查说明</summary><p>{e(detail)}</p><small>{e(x["health"].get("checked_at",""))}</small></details>' if x['status']=='review' else ''}<div class="card-bottom"><span>{e(x['category'])} · {e(x['kind'])}</span><span>{'原有条目' if x['source']=='legacy' else '个人项目' if x['source']=='personal' else '本次精选'}</span></div></article>''')
 categories=list(dict.fromkeys(x['category'] for x in links))
 nav=''.join(f'<button type="button" data-category="{e(c)}">{e(c)} <span>{sum(x["category"]==c for x in links)}</span></button>' for c in categories)
 # Stable launcher defaults use real site favicons; saved directory links replace them in the browser.
 quick_defaults=[
- ('GitHub','https://github.com/'),('Google','https://www.google.com/'),
- ('YouTube','https://www.youtube.com/'),('ChatGPT','https://chatgpt.com/'),
- ('X','https://x.com/'),('Obsidian','https://obsidian.md/'),
- ('DeepL','https://www.deepl.com/translator'),('Wikipedia','https://www.wikipedia.org/')
+ ('Google','https://www.google.com/'),('ChatGPT','https://chatgpt.com/'),
+ ('Claude','https://claude.ai/'),('Gemini','https://gemini.google.com/'),
+ ('GitHub','https://github.com/'),('YouTube','https://www.youtube.com/'),
+ ('X','https://x.com/'),('DeepSeek','https://chat.deepseek.com/')
 ]
 def favicon(url): return 'https://www.google.com/s2/favicons?domain_url='+urllib.parse.quote(url,safe='')+'&sz=128'
-quicks='\n'.join(f'<a class="quick-link" href="{e(url)}" target="_blank" rel="noopener noreferrer" title="{e(name)}"><span class="quick-icon"><img src="{e(favicon(url))}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.style.display=\'grid\'"><span class="icon-fallback">{e(name[0].upper())}</span></span><span class="quick-name">{e(name)}</span></a>' for name,url in quick_defaults)
+quicks='\n'.join(f'<a class="quick-link" href="{e(url)}" target="_blank" rel="noopener noreferrer" title="{e(name)}"><span class="quick-icon"><img src="{e(favicon(url))}" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span class="icon-fallback">{e(name[0].upper())}</span></span><span class="quick-name">{e(name)}</span></a>' for name,url in quick_defaults)
 discovery=json.loads((p/'data/discovery.json').read_text())
 assert all(x['url'].startswith('https://') for x in discovery)
 assert not {x['url'] for x in discovery}&{x['url'] for x in links}

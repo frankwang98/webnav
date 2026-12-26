@@ -55,10 +55,18 @@ function iconFor(url,name){
   image.addEventListener('error',()=>{image.hidden=true;fallback.style.display='grid';});
   icon.append(image,fallback);return icon;
 }
+function bindDefaultIcons(){
+  quickGrid.querySelectorAll('img').forEach(image=>{
+    const fallback=()=>{image.hidden=true;image.nextElementSibling.style.display='grid';};
+    image.addEventListener('error',fallback);
+    if(image.complete&&!image.naturalWidth)fallback();
+  });
+}
 function renderQuick(){
   const favorites=cards.filter(card=>saved.has(card.dataset.id)).slice(0,8);
   if(!favorites.length){
     quickGrid.replaceChildren(...defaultQuick.map(link=>link.cloneNode(true)));
+    bindDefaultIcons();
     document.querySelector('#quick-note').textContent='收藏常用网址后，这里会显示你的入口。';
     return;
   }
@@ -212,7 +220,9 @@ function rebuildPersonal(){
     const save=document.createElement('button');save.className='save';save.type='button';save.setAttribute('aria-label','收藏 '+item.name);
     top.append(iconFor(item.url,item.name),save);
     const link=document.createElement('a');link.className='destination';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
-    const title=document.createElement('h3');title.textContent=item.name;link.append(title);
+    const title=document.createElement('h3');title.textContent=item.name+' ';
+    const arrow=document.createElement('span');arrow.className='card-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+    title.append(arrow);link.append(title);
     const description=document.createElement('p');description.textContent=item.description;
     const bottom=document.createElement('div');bottom.className='card-bottom';bottom.textContent=item.category+' · 我的网址';
     const actions=document.createElement('div');actions.className='personal-actions';
@@ -223,7 +233,9 @@ function rebuildPersonal(){
   const nav=document.querySelector('#categories');nav.replaceChildren();
   for(const name of ['全部',...categories]){
     const button=document.createElement('button');button.type='button';button.dataset.category=name;
-    button.textContent=name+' '+(name==='全部'?cards.length:cards.filter(card=>card.dataset.category===name).length);nav.append(button);
+    const count=document.createElement('span');
+    count.textContent=String(name==='全部'?cards.length:cards.filter(card=>card.dataset.category===name).length);
+    button.append(name+' ',count);nav.append(button);
   }
   const options=document.querySelector('#category-options');options.replaceChildren();
   for(const name of categories){const option=document.createElement('option');option.value=name;options.append(option);}

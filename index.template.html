@@ -11,9 +11,9 @@
 <link rel="icon" href="atlas.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/atlas.css?v=20261001-personal">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261226">
-<script src="assets/js/atlas.js?v=restore1" defer></script>
+<script src="assets/js/atlas.js?v=directory3" defer></script>
 <script src="assets/js/v3.js?v=20261226" defer></script>
-<link rel="stylesheet" href="assets/css/workspace.css?v=markdown1">
+<link rel="stylesheet" href="assets/css/workspace.css?v=directory3">
 <script src="assets/js/workspace.js?v=markdown1" defer></script>
 <noscript><style>#toolkit-view[hidden]{display:block!important}.flip-button{display:none}</style></noscript>
 </head>
@@ -24,7 +24,6 @@
   <button type="button" class="ad-board" aria-pressed="false" title="暂停滚动"><span data-i18n="ad">广告位招租</span></button>
   <nav aria-label="站点导航">
     <a href="#directory">网址目录</a>
-    <button class="flip-button" id="open-toolkit" type="button" aria-controls="toolkit-view" aria-expanded="false"><span aria-hidden="true">↻</span> 数字工具库</button>
     <button id="language-toggle" class="v3-tool" type="button" title="Language / 语言" aria-label="Switch language">EN</button>
     <button id="background-toggle" class="v3-tool" type="button" aria-label="更换背景" title="更换背景">◩</button>
     <button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题"><span class="ico-system">◐</span><span class="ico-light">☀</span><span class="ico-dark">☾</span></button>
@@ -34,16 +33,16 @@
 <div id="atlas-view">
 <main class="page">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="v3-kicker" data-i18n="kicker">YOUR WINDOW TO THE WEB</div>
+    <div class="v3-kicker" data-i18n="kicker">WEBNAV / 网络工作台</div>
     <div class="clock" id="clock" aria-label="当前时间">09:30</div>
     <p class="date" id="today-label">今天</p>
     <h1 id="hero-title" class="sr-only">搜索与网址导航</h1>
     <form class="launcher" id="launcher" role="search">
-      <span class="search-icon" aria-hidden="true">⌕</span>
+      <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4 4"/></svg></span>
       <label class="sr-only" for="web-query">输入网址或搜索内容</label>
       <input id="web-query" type="text" placeholder="搜索 Google，或输入网址…" autocomplete="off">
       <kbd>/</kbd>
-      <button type="submit" aria-label="打开或搜索">↗</button>
+      <button type="submit" aria-label="打开或搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button>
     </form>
     <p class="search-hint">输入 github.com 直接打开 · 输入关键词使用 Google 搜索</p>
   </section>
@@ -64,9 +63,9 @@
     </div>
     <div class="discovery-item">
       <div class="discovery-heading"><span class="discovery-label">随机探索 · 今天的网站</span><button id="explore-next" class="explore-next" type="button" hidden>换一个 ↻</button></div>
-      <a id="explore-link" class="project-card explore-card" href="https://neal.fun/" target="_blank" rel="noopener noreferrer">
-        <span id="explore-icon" class="quick-icon"><img src="https://www.google.com/s2/favicons?domain_url=neal.fun&amp;sz=128" alt="" width="28" height="28" loading="lazy"></span>
-        <span class="project-copy" aria-live="polite"><strong id="explore-name">Neal.fun</strong><small id="explore-description">创意小游戏与互动实验。</small></span><span class="project-arrow" aria-hidden="true">↗</span>
+      <a id="explore-link" class="project-card explore-card" href="https://radio.garden/" target="_blank" rel="noopener noreferrer">
+        <span id="explore-icon" class="quick-icon"><img src="https://www.google.com/s2/favicons?domain_url=radio.garden&amp;sz=128" alt="" width="28" height="28" loading="lazy"></span>
+        <span class="project-copy" aria-live="polite"><strong id="explore-name">Radio Garden</strong><small id="explore-description">转动地球，收听世界各地的电台。</small></span><span class="project-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
     </div>
@@ -93,16 +92,23 @@
       </form>
     </dialog>
     <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2 id="section-title">网址目录</h2><p>需要时再展开探索，不打扰第一眼体验。</p></div><span class="section-meta" id="result-count" aria-live="polite">{{COUNT}} 个条目</span></div>
-    <label class="directory-search" for="search"><span aria-hidden="true">⌕</span><span class="sr-only">搜索本站网址</span><input id="search" type="search" placeholder="搜索网站、工具或关键词…" autocomplete="off" aria-controls="directory"><kbd>/</kbd></label>
-    <div class="search-suggestions" id="search-results" aria-label="搜索结果" hidden></div>
-    <div id="categories" class="categories" aria-label="网址分类"><button type="button" data-category="全部" aria-pressed="true">全部 <span>{{COUNT}}</span></button>{{CATEGORIES}}</div>
-    <div class="filters" aria-label="浏览方式"><button type="button" data-view="all" aria-pressed="true">全部</button><button type="button" data-view="featured">精选</button><button type="button" data-view="apps">App</button><button type="button" data-view="saved">我的收藏</button><button type="button" data-view="review">待确认 · {{REVIEW}}</button></div>
-    <p class="view-note" id="view-note" hidden>收藏保存在当前浏览器中。</p>
-    <noscript><p>未启用 JavaScript：仍可浏览和打开下面的全部网址。</p></noscript>
-    <div class="grid">{{CARDS}}</div>
-    <p id="empty" hidden>没有匹配的条目。试试别的关键词，或切回“全部”。</p>
+    <div class="directory-layout">
+      <div class="directory-sidebar">
+        <p class="directory-sidebar-title" data-i18n="categorySidebar" aria-hidden="true">分类</p>
+        <nav id="categories" class="categories" aria-label="网址分类"><button type="button" data-category="全部" aria-pressed="true">全部 <span>{{COUNT}}</span></button>{{CATEGORIES}}</nav>
+      </div>
+      <div class="directory-content">
+        <label class="directory-search" for="search"><span aria-hidden="true">⌕</span><span class="sr-only">搜索本站网址</span><input id="search" type="search" placeholder="搜索网站、工具或关键词…" autocomplete="off" aria-controls="directory"><kbd>/</kbd></label>
+        <div class="search-suggestions" id="search-results" aria-label="搜索结果" hidden></div>
+        <div class="filters" aria-label="浏览方式"><button type="button" data-view="all" aria-pressed="true">全部</button><button type="button" data-view="featured">精选</button><button type="button" data-view="apps">App</button><button type="button" data-view="saved">我的收藏</button><button type="button" data-view="review">待确认 · {{REVIEW}}</button></div>
+        <p class="view-note" id="view-note" hidden>收藏保存在当前浏览器中。</p>
+        <noscript><p>未启用 JavaScript：仍可浏览和打开下面的全部网址。</p></noscript>
+        <div class="grid">{{CARDS}}</div>
+        <p id="empty" hidden>没有匹配的条目。试试别的关键词，或切回“全部”。</p>
+      </div>
+    </div>
   </section>
-  <footer><span>WebNav · Your internet, one calm place.</span><a href="https://github.com/frankwang98/webnav/issues/new">推荐网址 ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/data/links.json">维护数据 ↗</a></footer>
+  <footer><span>WebNav · Your internet, one calm place.</span><a href="https://github.com/frankwang98/webnav/issues/new?template=link.yml">推荐网址 ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/data/links.json">维护数据 ↗</a><a href="https://github.com/frankwang98/webnav/releases/latest/download/webnav-extension.zip">浏览器扩展 ↓</a></footer>
 </main>
 </div>
 <section id="toolkit-view" class="toolkit-page" aria-label="我的数字工具记录库" hidden>
@@ -111,6 +117,7 @@
   </article>
   <footer><span>WebNav · Personal field notes.</span><a href="https://github.com/pseudoyu/yu-tools" target="_blank" rel="noopener noreferrer">灵感来自 pseudoyu/yu-tools ↗</a><a href="https://github.com/frankwang98/webnav/blob/main/toolkit/README.md">维护工具记录 ↗</a></footer>
 </section>
+<div style="max-width:1280px;margin:0 auto;padding:0 24px 24px;display:flex;justify-content:flex-end"><button class="flip-button" id="open-toolkit" type="button" aria-controls="toolkit-view" aria-expanded="false" style="border:0;background:transparent;color:var(--muted);font-size:12px;padding:4px 0"><span aria-hidden="true" style="font-size:12px">↻</span> 数字工具库</button></div>
 <p id="view-announcement" class="sr-only" role="status"></p>
 
 <dialog id="v3-settings" class="v3-settings"><form method="dialog"><div class="v3-settings-head"><strong data-i18n="background">背景设置</strong><button type="submit" aria-label="Close">×</button></div><p data-i18n="backgroundHint">选择渐变背景，或上传自己的图片。图片仅保存在此浏览器。</p><div class="v3-presets"><button type="button" data-bg="aurora" data-i18n="aurora">极光</button><button type="button" data-bg="sky" data-i18n="sky">天空</button><button type="button" data-bg="minimal" data-i18n="minimal">极简</button></div><label class="v3-upload"><span data-i18n="upload">上传本地图片</span><input id="v3-upload" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></label><button id="v3-reset" type="button" data-i18n="reset">恢复默认背景</button><p id="v3-bg-message" role="status"></p></form></dialog>
