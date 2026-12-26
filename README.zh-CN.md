@@ -2,7 +2,7 @@
 
 [打开 WebNav](https://frankwang98.asia/webnav/) · [浏览 VidNav](https://frankwang98.asia/VidNav/)
 
-输入关键词，点击「搜视频」即可筛选 VidNav 视频库。
+选择网页、网站、视频或 GitHub 后按回车。网站模式筛选本站目录，视频模式打开 VidNav。浏览器记住上次选择，同域网页同步主题，扩展独立保存设置。
 
 [English](README.md) | **简体中文**
 

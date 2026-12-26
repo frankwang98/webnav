@@ -27,7 +27,7 @@ function applyLanguage(){
  root.lang=language==='zh'?'zh-CN':'en';
  const t=dict[language];
  for(const [selector,key] of targets){const el=document.querySelector(selector);if(el)el.textContent=t[key]}
- document.querySelector('#web-query').placeholder=t.search;
+ refreshSearchMode();
  document.querySelector('#search').placeholder=t.searchDirectory;
  document.querySelector('#background-toggle').title=t.change;
  document.querySelector('#background-toggle').setAttribute('aria-label',t.change);
@@ -72,17 +72,3 @@ document.querySelector('#v3-reset').addEventListener('click',async()=>{
 });
 loadBackground();
 })();
-
-{
- const link=document.getElementById('video-search');
- const field=document.getElementById('web-query');
- if(link && field){
-  const syncVideoLink=()=>{
-   const query=field.value.trim().slice(0,120);
-   link.hash=query?new URLSearchParams({q:query}).toString():'';
-  };
-  field.addEventListener('input',syncVideoLink);
-  link.addEventListener('click',syncVideoLink);
-  syncVideoLink();
- }
-}

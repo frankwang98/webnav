@@ -11,9 +11,9 @@
 <link rel="icon" href="atlas.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/atlas.css?v=20261001-personal">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261226">
-<script src="assets/js/atlas.js?v=directory3" defer></script>
-<script src="assets/js/v3.js?v=20261226-2" defer></script>
-<link rel="stylesheet" href="assets/css/workspace.css?v=directory3">
+<script src="assets/js/atlas.js?v=nav4" defer></script>
+<script src="assets/js/v3.js?v=nav4" defer></script>
+<link rel="stylesheet" href="assets/css/workspace.css?v=nav4">
 <script src="assets/js/workspace.js?v=markdown1" defer></script>
 <noscript><style>#toolkit-view[hidden]{display:block!important}.flip-button{display:none}</style></noscript>
 </head>
@@ -33,15 +33,17 @@
 <div id="atlas-view">
 <main class="page">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="v3-kicker" data-i18n="kicker">WEBNAV / 网络工作台</div>
+    <div class="nav-pair" role="group" aria-label="产品"><a aria-current="page" href="./">WebNav</a><a href="https://frankwang98.asia/VidNav/">VidNav</a></div>
+    <div hidden class="v3-kicker" data-i18n="kicker">WEBNAV / 网络工作台</div>
     <div class="clock" id="clock" aria-label="当前时间">09:30</div>
     <p class="date" id="today-label">今天</p>
     <h1 id="hero-title" class="sr-only">搜索与网址导航</h1>
+    <div class="search-modes" role="group" aria-label="搜索范围"><button type="button" data-mode="web">网页</button><button type="button" data-mode="sites">网站</button><button type="button" data-mode="video">视频</button><button type="button" data-mode="github">GitHub</button></div>
     <form class="launcher" id="launcher" role="search">
       <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4 4"/></svg></span>
       <label class="sr-only" for="web-query">输入网址或搜索内容</label>
       <input id="web-query" type="text" placeholder="搜索 Google，或输入网址…" autocomplete="off">
-      <a id="video-search" href="https://frankwang98.asia/VidNav/" target="_blank" rel="noopener noreferrer" data-i18n="videoSearch" style="white-space:nowrap;font-size:13px;color:inherit;font-weight:600">搜视频 ↗</a>
+      <kbd>/</kbd>
       <button type="submit" aria-label="打开或搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button>
     </form>
     <p class="search-hint">输入 github.com 直接打开 · 输入关键词使用 Google 搜索</p>

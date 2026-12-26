@@ -6,7 +6,7 @@ A clean, practical, lightweight web directory for discovering, organizing, and a
 
 [Open WebNav](https://frankwang98.asia/webnav/) · [Browse VidNav](https://frankwang98.asia/VidNav/)
 
-Choose **Videos** beside the search field to filter the VidNav catalog with your current keywords.
+Select Web, Sites, Videos or GitHub and press Enter. Sites filters the local directory. Videos opens VidNav. The last mode persists. Both sites share theme preferences on the same origin. The extension stores its own settings.
 
 ## Features
 

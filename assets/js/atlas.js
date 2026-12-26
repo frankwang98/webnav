@@ -145,9 +145,53 @@ function render(){
 function isWebAddress(value){
   return /^(https?:\/\/)/i.test(value)||/^(localhost|\d{1,3}(\.\d{1,3}){3})(:\d+)?(\/.*)?$/i.test(value)||/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(value);
 }
+
+const modeLabels={
+ web:['网页','Web','搜索 Google，或输入网址…','Search Google or enter a URL','输入网址直接打开，关键词使用 Google 搜索','Open a URL or search Google'],
+ sites:['网站','Sites','搜索收录的网站…','Find a saved site','按名称、描述、分类或网址筛选目录','Filter the directory by name, description, category or URL'],
+ video:['视频','Videos','搜索视频库…','Search VidNav','在 VidNav 筛选 YouTube 和哔哩哔哩视频','Filter YouTube and Bilibili videos in VidNav'],
+ github:['GitHub','GitHub','查找开源项目…','Find open source projects','搜索 GitHub 仓库','Search GitHub repositories']
+};
+let searchMode='web';
+try{
+ const savedMode=localStorage.getItem('webnav.searchMode');
+ if(Object.hasOwn(modeLabels,savedMode))searchMode=savedMode;
+}catch{}
+function refreshSearchMode(){
+ const en=root.lang==='en'?1:0;
+ for(const button of document.querySelectorAll('.search-modes button')){
+  button.textContent=modeLabels[button.dataset.mode][en];
+  button.setAttribute('aria-pressed',String(searchMode===button.dataset.mode));
+ }
+ webQuery.placeholder=modeLabels[searchMode][2+en];
+ document.querySelector('.search-hint').textContent=modeLabels[searchMode][4+en];
+}
+document.querySelector('.search-modes').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ searchMode=button.dataset.mode;
+ try{localStorage.setItem('webnav.searchMode',searchMode)}catch{}
+ refreshSearchMode();
+ webQuery.focus();
+});
+refreshSearchMode();
 launcher.addEventListener('submit',event=>{
   event.preventDefault();
   const value=webQuery.value.trim();if(!value)return;
+  if(searchMode==='sites'){
+    view='all';category='全部';search.value=value;render();
+    search.focus({preventScroll:true});suggestions.hidden=true;
+    document.querySelector('#directory').scrollIntoView({block:'start'});
+    return;
+  }
+  if(searchMode==='video'){
+    window.open('https://frankwang98.asia/VidNav/#'+new URLSearchParams({q:value.slice(0,120)}),'_blank','noopener,noreferrer');
+    return;
+  }
+  if(searchMode==='github'){
+    window.open('https://github.com/search?'+new URLSearchParams({q:value,type:'repositories'}),'_blank','noopener,noreferrer');
+    return;
+  }
   const url=isWebAddress(value)?(/^https?:\/\//i.test(value)?value:'https://'+value):'https://www.google.com/search?q='+encodeURIComponent(value);
   window.open(url,'_blank','noopener,noreferrer');
 });
