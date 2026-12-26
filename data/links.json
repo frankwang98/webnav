@@ -958,5 +958,19 @@
     "note": "部分玩法需要浏览器支持 3D 图形。",
     "verified_source": "https://www.bopbop.toys/",
     "editorial_date": "2026-12-24"
+  },
+  {
+    "id": "hidaydream",
+    "name": "白日梦想家 Story",
+    "url": "https://hidaydream.com/",
+    "description": "中文互动小说与 AI 文字角色扮演游戏，免费试玩，后续续写可能收费。",
+    "category": "在线游戏",
+    "kind": "网站",
+    "source": "curated",
+    "featured": false,
+    "status": "unchecked",
+    "note": "首页部分故事前 10 回可免注册试玩；AI 自由续写需登录，超出免费额度可付费。",
+    "verified_source": "https://hidaydream.com/faq",
+    "editorial_date": "2026-12-26"
   }
 ]
