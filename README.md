@@ -4,6 +4,10 @@
 
 A clean, practical, lightweight web directory for discovering, organizing, and accessing useful online resources.
 
+[Open WebNav](https://frankwang98.asia/webnav/) · [Browse VidNav](https://frankwang98.asia/VidNav/)
+
+Choose **Videos** beside the search field to filter the VidNav catalog with your current keywords.
+
 ## Features
 
 - Website search and categorized navigation

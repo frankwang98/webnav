@@ -1,5 +1,9 @@
 # WebNav
 
+[打开 WebNav](https://frankwang98.asia/webnav/) · [浏览 VidNav](https://frankwang98.asia/VidNav/)
+
+输入关键词，点击「搜视频」即可筛选 VidNav 视频库。
+
 [English](README.md) | **简体中文**
 
 一个简洁、实用的轻量级网址导航，帮助用户发现、整理和快速访问优质互联网资源。
