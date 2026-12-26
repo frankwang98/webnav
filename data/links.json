@@ -74,6 +74,20 @@
     "editorial_date": "2026-09-30"
   },
   {
+    "id": "my-vidnav",
+    "name": "VidNav",
+    "url": "https://frankwang98.asia/VidNav/",
+    "description": "按主题浏览 YouTube 和哔哩哔哩视频，每日更新，支持搜索和播放量排序。",
+    "category": "我的项目",
+    "kind": "网站",
+    "source": "personal",
+    "featured": false,
+    "status": "reachable",
+    "note": "",
+    "verified_source": "https://github.com/frankwang98/VidNav",
+    "editorial_date": "2026-12-26"
+  },
+  {
     "id": "my-life-simulator",
     "name": "LifeSimulator",
     "url": "https://frankwang98.github.io/LifeSimulator/",
